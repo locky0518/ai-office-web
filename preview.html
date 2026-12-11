@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FEE500" />
+    <title>AI 비서실 · 화면 미리보기</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .preview-note {
+        margin: 0;
+        padding: 10px 14px;
+        background: #fff8c9;
+        border-bottom: 1px solid #f0e3a0;
+        font-size: 12px;
+        color: #6b5600;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 서버 없이 화면만 확인하는 샘플입니다. 실제 동작은 index.html 에서 합니다. -->
+    <section class="app-view">
+      <p class="preview-note">화면 미리보기 · 샘플 데이터입니다 (실제 동작은 index.html)</p>
+
+      <header class="topbar">
+        <div class="topbar-brand">🗂️ AI 비서실</div>
+        <div class="topbar-right">
+          <span class="me-chip">seun@example.com</span>
+          <button class="icon-btn" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab is-active" type="button" data-tab="room">에이전트 채팅방</button>
+        <button class="tab" type="button" data-tab="directive">비서실 지시</button>
+      </nav>
+
+      <!-- 채팅방 -->
+      <main class="panel panel-room" data-panel="room">
+        <div class="room-toolbar">
+          <span class="room-state">다음 답변을 기다려요…</span>
+          <span class="room-tools">
+            <button class="ghost-btn" type="button">정리</button>
+            <button class="ghost-btn" type="button">되돌리기</button>
+          </span>
+        </div>
+
+        <div class="chat">
+          <div class="msg mine">
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="name me">나</span>
+                <span class="badge">회의 1/4</span>
+                <span class="time">17:02</span>
+              </div>
+              <div class="bubble me">이번 주 성남·분당 거래처 동선 정리</div>
+            </div>
+          </div>
+
+          <div class="relay-badge">🤝 회의의 2/4 · 피클2에게 전달 중</div>
+
+          <div class="msg muse">
+            <div class="avatar">🎼</div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="name muse">뮤즈2</span>
+                <span class="badge">회의 1/4</span>
+                <span class="time">17:02</span>
+              </div>
+              <div class="bubble muse">
+                주제를 세 갈래로 나눴어요. ① 이번 주 방문 가능한 샵 수, ② 이동 거리 최소화,
+                ③ 신규 샵 비중. 먼저 지난 방문 기록에서 성남권 미방문 샵을 뽑는 게 좋겠어요.
+              </div>
+            </div>
+          </div>
+
+          <div class="msg pickle">
+            <div class="avatar">🥒</div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="name pickle">피클2</span>
+                <span class="badge">회의 2/4</span>
+                <span class="time">17:03</span>
+              </div>
+              <div class="bubble pickle">
+                미방문 샵 12곳 확인했어요. 수내·정자 쪽 6곳이 한 동선으로 묶입니다. 화요일
+                오전에 4곳, 오후에 2곳이 현실적이에요.
+              </div>
+            </div>
+          </div>
+
+          <div class="relay-badge">🤝 회의의 3/4 · 뮤즈2에게 전달 중</div>
+
+          <div class="msg muse">
+            <div class="avatar">🎼</div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="name muse">뮤즈2</span>
+                <span class="badge">회의 3/4</span>
+                <span class="time">17:04</span>
+              </div>
+              <div class="bubble muse">
+                좋아요. 다만 6곳 중 2곳은 오후 2시 이후에 여는 곳이라 오전 배치는 4곳으로
+                줄이는 편이 안전합니다. 대안으로 점심 전 3곳, 오후 3곳도 가능해요.
+              </div>
+            </div>
+          </div>
+
+          <div class="relay-badge">🤝 회의의 4/4 · 피클2에게 전달 중</div>
+
+          <div class="msg mine">
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="name me">나</span>
+                <span class="time">17:09</span>
+              </div>
+              <div class="bubble me">내일 아침 7시에 성남 날씨도 같이 알려줘.</div>
+            </div>
+          </div>
+          <div class="relay-caption">→ 피클2에게 전달 · 답변 대기 중</div>
+        </div>
+
+        <div class="composer">
+          <div class="mode-row">
+            <button class="mode" type="button">💬 1회 질문</button>
+            <button class="mode is-active" type="button">🤝 자동 회의</button>
+          </div>
+          <div class="pills">
+            <button class="pill is-active" type="button">4턴</button>
+            <button class="pill" type="button">6턴</button>
+            <button class="pill" type="button">8턴</button>
+          </div>
+          <form class="input-row" onsubmit="return false">
+            <textarea class="composer-input" rows="1" placeholder="회의 주제를 적어 주세요. (4턴)"></textarea>
+            <button class="send-btn" type="button" aria-label="전송">↑</button>
+          </form>
+          <p class="hint">4턴 자동 회의 · 뮤즈2 개회 → 피클2 → 다시 뮤즈2 순서로 자동으로 이어져요.</p>
+        </div>
+      </main>
+
+      <!-- 지시 -->
+      <main class="panel panel-scroll" data-panel="directive" hidden>
+        <div class="card">
+          <label class="field">
+            <span class="field-label">대상</span>
+            <select class="select">
+              <option>🥒 피클2 · 보조비서</option>
+              <option>🎼 뮤즈2 · 메타 뮤즈</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">지시 내용</span>
+            <textarea class="textarea" rows="3" placeholder="한 번만 물어볼 내용을 적어 주세요."></textarea>
+          </label>
+          <button class="btn-primary" type="button">보내기</button>
+        </div>
+
+        <div class="section-head">
+          <span>받은 답변</span>
+          <span class="muted">최근 2건</span>
+        </div>
+        <div class="inbox">
+          <article class="inbox-item">
+            <header class="inbox-head">
+              <span class="who pickle">
+                <span class="who-emoji">🥒</span>
+                <span class="who-name">피클2</span>
+              </span>
+              <span class="time">17:09</span>
+            </header>
+            <p class="inbox-q">내일 아침 7시에 성남 날씨도 같이 알려줘.</p>
+            <p class="inbox-a">
+              내일 성남은 최저 1도·최고 8도, 오전 맑음입니다. 7시 브리핑에 날씨와 대기질을
+              함께 넣어 둘게요.
+            </p>
+          </article>
+          <article class="inbox-item">
+            <header class="inbox-head">
+              <span class="who muse">
+                <span class="who-emoji">🎼</span>
+                <span class="who-name">뮤즈2</span>
+              </span>
+              <span class="time">16:40</span>
+            </header>
+            <p class="inbox-q">다음 주 로나스 B2B 우선순위 한 번만 정리해 줘.</p>
+            <p class="inbox-wait">답변을 기다리는 중…</p>
+          </article>
+        </div>
+      </main>
+    </section>
+
+    <script>
+      // 미리보기용 탭 전환만 (실제 로직 없음)
+      document.querySelectorAll('.tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.tab').forEach(function (other) {
+            other.classList.toggle('is-active', other === tab);
+          });
+          document.querySelectorAll('[data-panel]').forEach(function (panel) {
+            panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
